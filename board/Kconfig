@@ -59,6 +59,13 @@ menu "Device Support"
 		  developers may want to leave this on to avoid holding down
 		  the power button every time.
 
+	config ONEPLUS_ASTON
+		bool "Support for OnePlus 12R/Ace 3"
+		default n
+		depends on SM8550
+		help
+		  Say Y if you want to include support for OnePlus 12R/Ace 3
+
 	config QEMU_BOARD_VIRT
 		bool "Support for QEMU virt platform (aarch64)"
 		default n

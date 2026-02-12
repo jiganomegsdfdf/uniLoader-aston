@@ -168,7 +168,13 @@ config QUALCOMM
 		select QUALCOMM
 		help
 		  Say Y if your device uses this Qualcomm SoC
-	
+
+	config SM8550
+		bool "Support for QUALCOMM SM8550"
+		select QUALCOMM
+		help
+		  Say Y if your device uses this Qualcomm SoC
+
 	config QEMU_SOC_VIRT
 		bool "Support for QEMU virt aarch64 SoC"
 		select QEMU

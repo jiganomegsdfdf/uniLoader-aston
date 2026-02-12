@@ -7,6 +7,7 @@
 #include <main.h>
 #include <string.h>
 #include <lib/debug.h>
+#include <drivers/oplus-handler.h>
 #include <drivers/ramdisk-handler.h>
 
 extern struct board_data board_ops;
@@ -15,7 +16,7 @@ extern struct board_data board_ops;
 static char fdt_buf[CONFIG_FDT_BUF_SIZE];
 #endif
 
-void main(void* dt, void* kernel, void* ramdisk)
+void main(void* dt, void* kernel, void* ramdisk, void* anddt)
 {
 	int ret;
 
@@ -35,7 +36,15 @@ void main(void* dt, void* kernel, void* ramdisk)
 	INITCALL(board_ops.ops.late_init);
 
 #ifdef CONFIG_LIBFDT
-	ret = ramdisk_handler_patch_dtb(dt, &fdt_buf, sizeof(fdt_buf));
+	/*ret = ramdisk_handler_patch_dtb(dt, &fdt_buf, sizeof(fdt_buf));
+	if (ret == 0)
+		dt = &fdt_buf;
+	else
+		printk(KERN_ERR, "failed to patch dtb\n");*/
+#endif
+
+#ifdef CONFIG_LIBFDT
+	ret = oplus_handler_patch_dtb(dt, anddt, &fdt_buf, sizeof(fdt_buf));
 	if (ret == 0)
 		dt = &fdt_buf;
 	else
