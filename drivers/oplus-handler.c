@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2025, Victor Paul <vipollmail@gmail.com>
+ * Copyright (c) 2026, Shandorman <98683030+jiganomegsdfdf@users.noreply.github.com>
  */
 
 #include <drivers/oplus-handler.h>
@@ -52,7 +52,7 @@ int oplus_handler_patch_dtb(const void *fdt, const void *andfdt, void *buf, int 
 			return ret;
 		}
 	}
-
-	printk(KERN_INFO, "oplus handler: successfully patched dtb with /memory node and initrd\n");
+	
+	printk(KERN_INFO, "oplus handler: successfully patched dtb\n");
 	return 0;
 }
